@@ -5,6 +5,22 @@ minor release may break source compatibility, and each break is listed under **B
 
 ## Unreleased
 
+### Breaking
+
+- **Swift 6.2 is the minimum toolchain** (Xcode 26 or later; the manifest's `swift-tools-version` is 6.2). The
+  library now builds with strict memory safety (SE-0458), `ExistentialAny`, `InternalImportsByDefault`,
+  `MemberImportVisibility` and warnings as errors, settings a 6.0 or 6.1 manifest cannot declare. An adopting
+  package keeps its own `swift-tools-version` (6.0 still resolves this package) but must be built with Swift 6.2 or
+  later: on Xcode 16, stay on 0.5.x. Warnings as errors applies only when swift-llm-check is the root package, so a
+  new compiler warning never fails an adopter's build.
+
+### Changed
+
+- `Configuration(yaml:)` throws only `ConfigurationError` (typed throws, SE-0413): `catch` reads `error.line` without
+  a cast. Existing `try`, `catch` and `#expect(throws: ConfigurationError.self)` code compiles unchanged.
+- The one unsafe operation in the library, the `memmem` byte search that filters files before parsing, is marked
+  `unsafe` with its safety invariant; everything else is checked by strict memory safety.
+
 ### Added
 
 - SQLiteData syntax detectors on `Scope`: `temporaryTriggersInMigrations`, `swiftValuesInSQLTriggers`,

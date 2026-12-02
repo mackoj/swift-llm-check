@@ -50,7 +50,9 @@ public struct Configuration: Sendable, Hashable {
 
   /// Reads the small YAML subset the marker file uses: top-level keys with block (`- item`) or flow (`[a, b]`) lists,
   /// and `symbolicLinks: follow` or `skip`.
-  public init(yaml: String) throws {
+  ///
+  /// Throws only ``ConfigurationError`` (typed throws, SE-0413), so a caller reads the failing line without a cast.
+  public init(yaml: String) throws(ConfigurationError) {
     self.init()
     var lists: [String: [String]] = [:]
     var symbolicLinks: SymbolicLinks?

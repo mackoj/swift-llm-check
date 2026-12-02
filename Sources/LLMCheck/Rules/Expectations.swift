@@ -1,4 +1,4 @@
-import Testing
+public import Testing
 
 /// Records one Swift Testing issue per finding, at the finding's file, line and column, with the offending line and
 /// the rule's full text. Findings the baseline accepts are skipped; baseline entries that match nothing fail as stale,

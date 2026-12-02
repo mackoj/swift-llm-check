@@ -1,3 +1,4 @@
+import Foundation
 import LLMCheck
 import SwiftSyntax
 import Testing

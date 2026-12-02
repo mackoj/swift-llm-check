@@ -1,6 +1,6 @@
 import Foundation
 import SwiftParser
-import SwiftSyntax
+public import SwiftSyntax
 
 /// One parsed Swift file: its text, its syntax tree and its declarations.
 ///

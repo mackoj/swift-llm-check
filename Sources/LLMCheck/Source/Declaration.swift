@@ -1,4 +1,4 @@
-import SwiftSyntax
+public import SwiftSyntax
 
 /// A declaration: a type, an extension, a function, a variable, an enum case or a type alias.
 ///
@@ -99,7 +99,7 @@ extension Declaration {
 
   /// Every `@name` attribute, in source order: a declaration can have several `@available` lines.
   public func attributes(_ name: String) -> [AttributeSyntax] {
-    let list = declarationSyntax.asProtocol(WithAttributesSyntax.self)?.attributes
+    let list = declarationSyntax.asProtocol((any WithAttributesSyntax).self)?.attributes
     return list?.compactMap { element in
       guard case .attribute(let attribute) = element else { return nil }
       let written = file.text(of: attribute.attributeName)
@@ -264,7 +264,7 @@ enum DeclarationBuilder {
       }
       for declaration in make(node, file: file, parent: parent) {
         result.append(declaration)
-        if let members = node.asProtocol(DeclGroupSyntax.self)?.memberBlock.members {
+        if let members = node.asProtocol((any DeclGroupSyntax).self)?.memberBlock.members {
           var children: [Declaration] = []
           collect(members.map { Syntax($0.decl) }, file: file, parent: declaration, into: &children)
           children.forEach(declaration.append)

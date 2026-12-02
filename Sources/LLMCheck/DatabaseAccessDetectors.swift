@@ -1,4 +1,4 @@
-import SwiftSyntax
+public import SwiftSyntax
 
 extension Scope {
   /// Closure-literal member `read`, `write`, `writeWithoutTransaction`, `barrierWriteWithoutTransaction`,

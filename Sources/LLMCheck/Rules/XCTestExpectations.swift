@@ -1,5 +1,5 @@
 #if canImport(XCTest)
-  import XCTest
+  public import XCTest
 
   /// The assertions for XCTest, built on ``Rule/check(_:baseline:)``. They are methods, so inside an `XCTestCase` the
   /// same `expectNone` and `expectAll` calls as in Swift Testing record XCTest failures instead.

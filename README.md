@@ -24,7 +24,7 @@ GOOD:
     await withKnownIssue("sqlite-data 1.12 drops quotaExceeded (bug 1)") { try await sync.upload() }
 ```
 
-Requirements: Swift 6 (Xcode 16 or later), macOS 14 or iOS 17. The only dependency is
+Requirements: Swift 6.2 (Xcode 26 or later), macOS 14 or iOS 17. The only dependency is
 [swift-syntax](https://github.com/swiftlang/swift-syntax).
 
 ## Installation
