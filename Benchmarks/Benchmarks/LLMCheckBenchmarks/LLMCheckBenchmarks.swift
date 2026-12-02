@@ -52,7 +52,9 @@ func measureOnFreshScope(_ benchmark: Benchmark, _ query: (Scope) -> some Any) {
 let benchmarks: @Sendable () -> Void = {
   // No peak memory by default: a scope's declarations hold their file and the file holds its declarations, so the
   // files a benchmark parses are never freed, and the peak grows with the iteration count. Parsing measures it.
-  Benchmark.defaultConfiguration = .init(
+  // unsafe (SE-0458): `defaultConfiguration` is a `nonisolated(unsafe)` global of the benchmark package. This closure
+  // registers the benchmarks once, before any of them runs, so nothing reads it concurrently.
+  unsafe Benchmark.defaultConfiguration = .init(
     metrics: [.wallClock, .cpuTotal, .mallocCountTotal, .retainCount],
     timeUnits: .milliseconds,
     units: [.mallocCountTotal: .count, .retainCount: .count],
@@ -65,7 +67,8 @@ let benchmarks: @Sendable () -> Void = {
 
   Benchmark(
     "Parse, swift-syntax",
-    configuration: .init(metrics: Benchmark.defaultConfiguration.metrics + [.peakMemoryResident])
+    // unsafe: read during registration, as above.
+    configuration: .init(metrics: unsafe Benchmark.defaultConfiguration.metrics + [.peakMemoryResident])
   ) { _ in
     blackHole(Corpus.files.map { SourceFile(path: $0.path, source: $0.source) })
   }

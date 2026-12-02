@@ -1,5 +1,5 @@
 import Foundation
-import Testing
+public import Testing
 
 /// A list of rules rendered as Markdown, for an `AGENTS.md` section or a `SKILL.md`, so agents read the rules before
 /// they break them.

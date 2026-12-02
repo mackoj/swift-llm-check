@@ -1,4 +1,4 @@
-import SwiftSyntax
+public import SwiftSyntax
 
 extension SyntaxProtocol {
   /// The first node of a type under this one, in source order, or nil: the first string literal of a `switch` case is

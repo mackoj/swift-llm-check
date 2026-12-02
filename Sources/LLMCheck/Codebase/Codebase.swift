@@ -1,4 +1,4 @@
-import Foundation
+public import Foundation
 
 /// A folder of Swift files, from its root (where `.llm-check.yaml` is) down.
 ///

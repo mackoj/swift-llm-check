@@ -1,4 +1,4 @@
-import SwiftSyntax
+public import SwiftSyntax
 
 extension SyntaxProtocol {
   /// The comments that belong to this node: those written just before it (its leading trivia) and one at the end of

@@ -1,5 +1,5 @@
 import Foundation
-import SwiftSyntax
+public import SwiftSyntax
 
 extension Scope {
   /// Typed `createTemporaryTrigger` calls lexically inside a `registerMigration` call. Temporary triggers disappear
@@ -142,7 +142,7 @@ private enum SQLiteSyntax {
     while let ancestor = current {
       if let call = ancestor.as(FunctionCallExprSyntax.self), call.calledName == name { return true }
       if ancestor.is(FunctionDeclSyntax.self) || ancestor.is(InitializerDeclSyntax.self)
-        || ancestor.is(AccessorDeclSyntax.self) || ancestor.isProtocol(DeclGroupSyntax.self)
+        || ancestor.is(AccessorDeclSyntax.self) || ancestor.isProtocol((any DeclGroupSyntax).self)
       {
         return false
       }

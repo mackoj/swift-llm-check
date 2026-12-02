@@ -1,4 +1,5 @@
 import LLMCheck
+import SwiftSyntax
 import Testing
 
 /// The built-in detectors: each finds what it names and none of its look-alikes.

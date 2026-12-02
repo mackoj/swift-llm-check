@@ -1,5 +1,5 @@
 import Foundation
-import SwiftSyntax
+public import SwiftSyntax
 
 /// A set of files to check: part of a codebase, or files made in memory.
 ///
@@ -311,10 +311,13 @@ enum TextSearch {
     guard text.utf8.allSatisfy({ $0 < 0x80 }) else { return source.contains(text) }
     var source = source
     var text = text
+    // unsafe (SE-0458): `memmem` reads `haystack.count` bytes from `start` and `needle.count` from `pattern`. Both
+    // buffers come from `withUTF8`, which keeps them alive and contiguous for the closure, and no pointer escapes it.
+    // A safe `Span` search would need `String.utf8Span`, which ships only with the OS 26 standard library.
     return source.withUTF8 { haystack in
       text.withUTF8 { needle in
         guard let start = haystack.baseAddress, let pattern = needle.baseAddress else { return false }
-        return memmem(start, haystack.count, pattern, needle.count) != nil
+        return unsafe memmem(start, haystack.count, pattern, needle.count) != nil
       }
     }
   }

@@ -35,6 +35,17 @@ import Testing
     #expect(throws: ConfigurationError.self) { try Configuration(yaml: "- build") }
   }
 
+  @Test func configurationErrorsAreTyped() {
+    // `error` is a `ConfigurationError` without a cast: `init(yaml:)` uses typed throws (SE-0413).
+    do {
+      _ = try Configuration(yaml: "excludes:\n  - build\nexcludes: nope")
+      Issue.record("expected a ConfigurationError")
+    } catch {
+      #expect(error.line == 3)
+      #expect(error.description == ".llm-check.yaml:3: `excludes` must be a list")
+    }
+  }
+
   @Test func readsSymbolicLinks() throws {
     #expect(try Configuration(yaml: "excludes: [build]\nsymbolicLinks: skip").symbolicLinks == .skip)
     #expect(try Configuration(yaml: "symbolicLinks: 'follow'\nexcludes:\n  - build").excludes == ["build"])

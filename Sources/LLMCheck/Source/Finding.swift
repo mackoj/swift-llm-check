@@ -1,5 +1,5 @@
 import Foundation
-import SwiftSyntax
+public import SwiftSyntax
 
 /// A place in a file: 1-based line and column.
 public struct Location: Sendable, Hashable, CustomStringConvertible {

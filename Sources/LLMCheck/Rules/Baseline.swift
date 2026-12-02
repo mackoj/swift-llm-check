@@ -1,3 +1,5 @@
+import Foundation
+
 /// The findings a rule accepts for now, so it can land before every violation is fixed. Entries that no longer match
 /// anything fail as stale, so a baseline only shrinks.
 ///

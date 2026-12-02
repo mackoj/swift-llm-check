@@ -1,4 +1,4 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.2
 import PackageDescription
 
 // swift-llm-check's own rules, written with swift-llm-check: the library checks itself. Test-only, so the library's
@@ -17,7 +17,20 @@ let package = Package(
       dependencies: [
         .product(name: "LLMCheck", package: "swift-llm-check"),
         .product(name: "SwiftSyntax", package: "swift-syntax"),
-      ]
+      ],
+      swiftSettings: strictSettings
     )
-  ]
+  ],
+  swiftLanguageModes: [.v6]
 )
+
+/// The same settings as the library's targets (see `Package.swift`).
+var strictSettings: [SwiftSetting] {
+  [
+    .strictMemorySafety(),  // SE-0458
+    .enableUpcomingFeature("ExistentialAny"),  // SE-0335
+    .enableUpcomingFeature("InternalImportsByDefault"),  // SE-0409
+    .enableUpcomingFeature("MemberImportVisibility"),  // SE-0444
+    .treatAllWarnings(as: .error),  // SE-0480
+  ]
+}

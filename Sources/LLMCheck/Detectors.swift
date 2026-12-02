@@ -1,5 +1,5 @@
 import Foundation
-import SwiftSyntax
+public import SwiftSyntax
 
 // The detectors that every adopting repository wrote for itself, with the same detector tests. Each returns the
 // matches; the `Rule` they break stays the repository's own, worded with its reasons.
@@ -164,7 +164,7 @@ enum UncheckedJustification {
   static func isExplained(_ declaration: Syntax) -> Bool {
     // The comments just above the declaration, up to a blank line.
     var pieces = Array(declaration.leadingTrivia.pieces.reversed().prefix { !isBlankLine($0) })
-    if let group = declaration.asProtocol(DeclGroupSyntax.self) {
+    if let group = declaration.asProtocol((any DeclGroupSyntax).self) {
       // The end of the line that opens the body, then the lines before the first member, up to a blank line.
       let brace = group.memberBlock.leftBrace
       pieces += brace.trailingTrivia.pieces
